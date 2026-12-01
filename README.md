@@ -4,7 +4,7 @@ A lightweight CRM for small agencies. Each agency gets a **workspace** with its 
 
 **Stack:** Next.js 16 (App Router, TypeScript) · Supabase (Postgres + Auth, run locally with the Supabase CLI) · Stripe Checkout (test mode only) · Anthropic API.
 
-> Status: first version, **not deployed and not production-ready**. See [What's not built yet](#whats-not-built-yet) and `BUILD_LOG.md`.
+> Status: **staging only, not production-ready.** It runs on Vercel (https://tidewater-bice.vercel.app) against a hosted Supabase staging project, with Stripe in test mode and no real customer data. See [What's not built yet](#whats-not-built-yet), `BUILD_LOG.md` and `audit/risk-register.md`.
 
 ---
 
@@ -155,12 +155,12 @@ Product
 - No JSON REST API, import/export, contact search, audit log, or file attachments.
 
 Security and compliance work still needed before real customer data
-- **Never run against real Supabase, Stripe or Anthropic.** The first build environment had no Docker images or credentials. Run the full flow end to end on a real local stack first; see `BUILD_LOG.md`.
+- **Staging only.** The deployed app has only been run with staging data and Stripe test mode. What still stands between it and a first real customer is listed under Gate 2 in `audit/risk-register.md`.
 - Error tracking covers server errors only, and only what the scrubber lets through. The scrubbing is pattern-based, so it can miss personal data (free text in an error message, for example). Browser errors aren't reported.
 - No MFA, SSO, session management UI, or account lockout beyond rate limits.
 - No audit logging of who viewed or changed what.
 - No data retention or deletion tooling (GDPR/CCPA requests), backups policy, or DPA/subprocessor documentation.
 - The IP used for per-IP rate limits comes only from `x-vercel-forwarded-for`, and only when running on Vercel (`VERCEL=1`); `X-Forwarded-For` and `X-Real-IP` are ignored because a client can send them. Anywhere else every request counts as the same unknown IP, so self-hosting needs its own trusted header (see `clientIp()` in `src/lib/rate-limit.ts`). Per-email login limits apply everywhere.
-- CODEOWNERS uses a **placeholder owner** (`@tidewater-maintainers-placeholder`). Replace it, then turn on branch protection with "Require review from Code Owners" on GitHub.
+- CODEOWNERS covers the risky paths only (auth, API routes, `src/lib/`, migrations, CI, dependencies, config and the audit files), and `main` requires a Code Owner review for those. Other paths, such as pages, components and this README, merge on green CI alone. ESLint keeps unowned files away from the Supabase secret key (see `eslint.config.mjs` and `labs/12-agent-identity/`).
 - `src/lib/database.types.ts` is hand-written. Regenerate it with `npx supabase gen types typescript --local`.
-- Deployment (hosting, secrets management, production Supabase project, Stripe live mode) is deliberately out of scope.
+- No production environment yet: staging runs on Vercel's Hobby plan and Supabase's free plan, and there's no production Supabase project or Stripe live mode.
