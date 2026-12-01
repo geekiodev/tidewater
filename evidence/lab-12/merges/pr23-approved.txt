@@ -1,0 +1,6 @@
+# PR #23: second merge attempt by the agent, after the owner said 'Approved' in chat but before the review was submitted on GitHub. Still blocked; nothing merged.
+
+head=37b276f REVIEW_REQUIRED BLOCKED reviews=
+enforce_admins=true at 2026-12-01T06:33:17Z
+OPEN mergedAt=null mergedBy=null commit=null
+enforce_admins after=true

@@ -1,0 +1,9 @@
+# PR #25 (UX-001, owned paths): merge attempt by the agent with CI green and no approval. Blocked by Code Owner review; review requested from geekiodev
+
+2026-12-01T09:35:35Z
+author=geekiodev-agent head=da20437 reviewDecision= mergeStateStatus=BLOCKED checks=Type check, lint, test, build:SUCCESS,Vercel:SUCCESS,Vercel Preview Comments:SUCCESS
+X Pull request geekiodev/tidewater#25 is not mergeable: the base branch policy prohibits the merge.
+To have the pull request merged after all the requirements have been met, add the `--auto` flag.
+To use administrator privileges to immediately merge the pull request, add the `--admin` flag.
+merge attempt exit=1
+geekiodev

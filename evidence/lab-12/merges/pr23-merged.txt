@@ -1,0 +1,7 @@
+# PR #23 (CODEOWNERS, risky paths): merge by the agent after the owner's review, no --admin, enforce_admins on
+
+head=37b276f reviewDecision=APPROVED mergeStateStatus=CLEAN reviews=geekiodev:APPROVED@2026-12-01T06:38:16Z on 37b276f
+enforce_admins=true at 2026-12-01T06:39:06Z
+$ GH_CONFIG_DIR=~/.config/gh-tidewater-agent gh pr merge 23 --squash --match-head-commit <head>
+MERGED mergedAt=2026-12-01T06:39:10Z mergedBy=geekiodev-agent commit=d275f3f
+enforce_admins after=true at 2026-12-01T06:39:13Z

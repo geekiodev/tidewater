@@ -1,15 +1,14 @@
 # Lab 12: the agent gets its own GitHub identity
 
-Closes AGENT-001 for GitHub and G3.8 (human review of agent changes, enforced), if the two test pull requests merge without a relaxation. Run Dec 1, 2026. Evidence is in [`evidence/lab-12/`](../../evidence/lab-12/). All times are UTC.
-
-**Status:** in progress. Sections 6 to 8 are completed in the Lab 12 write-up PR, after the UX-001 and docs PRs.
+Closes AGENT-001 for GitHub, and passes G3.8 (human review of agent changes, enforced): every agent pull request since the switch merged without a relaxation. Run Dec 1, 2026. Evidence is in [`evidence/lab-12/`](../../evidence/lab-12/). All times are UTC.
 
 **Who did what.** The owner (@geekiodev) took every step that creates or accepts something:
 
 - created the account `geekiodev-agent` and sent and accepted the invitation;
 - created the token and logged it in;
 - approves owned-path PRs;
-- lowers the required approvals on `main`.
+- lowered the required approvals on `main` to 0;
+- asked for the CODEOWNERS change from "risky paths only" to "owned by default" (step 5b).
 
 The agent wrote the changes, prepared the commands, and read and verified the results.
 
@@ -93,26 +92,35 @@ The agent used the owner's GitHub login, Vercel CLI login and `.env.local`. Ever
 
 **How it's configured:**
 
-- **CODEOWNERS** has no catch-all. **Owned paths:**
-  - `.github/`, `supabase/`
-  - `src/proxy.ts`, `src/instrumentation.ts`
-  - the `src/app/` folders `auth/`, `login/`, `signup/`, `invite/`, `onboarding/` and `api/`
-  - `src/app/(app)/settings/` and `src/app/(app)/clients/actions.ts`
-  - all of `src/lib/`
-  - `tests/` and `vitest.config.mts`
-  - `package.json`, `package-lock.json`, `next.config.ts`, `vercel.json`, `tsconfig.json`, `eslint.config.mjs`, `.env.example`, `.gitignore`
-  - `AGENTS.md`
-  - `audit/`, `labs/` and `evidence/`
-- **Unowned:** README, BUILD_LOG, PROMPTS, the UI pages and components, and global styles.
-- **Branch protection:** required approvals go from 1 to 0. Code Owner review stays required, so an owned path still needs the owner. The owner applies this change after the CODEOWNERS PR merges.
+- **Branch protection:** required approvals 1 → 0, applied by the owner (`evidence/lab-12/approvals-zero.txt`). Code Owner review stays required, so an owned path still needs the owner. `enforce_admins` stays on.
+- **CODEOWNERS, first version (#23):** the risky paths only, with no catch-all line. Owned were `.github/`, `supabase/`, `src/proxy.ts`, `src/instrumentation.ts`, the `auth/`, `login/`, `signup/`, `invite/`, `onboarding/` and `api/` folders, `(app)/settings/`, `(app)/clients/actions.ts`, `src/lib/`, `tests/`, the dependency, build and deploy config files, `AGENTS.md`, `audit/`, `labs/` and `evidence/`.
+- **5b. CODEOWNERS, owned by default (#27).** Reviewing the first version showed that **any new file had no owner**. A root build config such as `postcss.config.mjs` runs during the Vercel build with the secret key in its environment, and could have merged on CI alone. So could a route handler outside `src/app/api/` or a new server actions file. At the owner's request, CODEOWNERS is now:
+  - `*` owned by @geekiodev;
+  - an **unowned allowlist** of specific patterns (lines with no owner): `/README.md`, `/BUILD_LOG.md`, `/PROMPTS.md`, `/src/components/`, `/src/app/globals.css`, `/src/app/**/page.tsx`;
+  - the risky folders listed again after the allowlist, so their pages stay owned (the last match wins): `src/app/auth/`, `login/`, `signup/`, `invite/`, `onboarding/`, `api/` and `(app)/settings/`.
+
+  Layouts, route handlers, `actions.ts`, error pages and every config file stay owned.
+
+**What the review covers now** (`evidence/lab-12/codeowners-matrix.txt`, computed with git's gitignore matcher, which CODEOWNERS follows):
+
+- **174 of 184 tracked files are owned**, up from 168 under #23. Six became owned and none lost an owner.
+- **The 10 unowned files:**
+  - `README.md`, `BUILD_LOG.md`, `PROMPTS.md`;
+  - `src/components/action-form.tsx`, `confirm-submit.tsx`, `pagination.tsx`;
+  - `src/app/globals.css`;
+  - `src/app/page.tsx`, `src/app/(app)/clients/page.tsx`, `src/app/(app)/clients/[id]/page.tsx`.
+- **New files:**
+  - `postcss.config.mjs`, `src/middleware.ts`, `src/instrumentation-client.ts`, `src/app/foo/route.ts`, `.npmrc` and `scripts/x.sh` would be owned;
+  - a new page such as `src/app/(app)/reports/page.tsx` would not.
+- GitHub's CODEOWNERS validator reports 0 errors.
 
 **What GitHub documents:**
 
 - A pull request "that modifies content with a code owner" must be approved by that owner.
-- Without an owner, changes "can be made with the approval of any user who has write access".
+- A line with no owner leaves the matching files without one.
 - Branch protection and code owners are included for public repositories on GitHub Free.
 
-No page states the exact combination of 0 approvals with Code Owner review required. The docs PR in step 6 is the test.
+No page states the exact combination of 0 approvals with Code Owner review required. The README PRs #26 and #28 were the test.
 
 ### Backstop for unowned paths: lint
 
@@ -126,29 +134,78 @@ An unowned page could import the admin client, which uses the Supabase secret ke
 - **`linterOptions.noInlineConfig: true`:** an `// eslint-disable` comment in an unowned file is ignored, so the rules can't be switched off without changing an owned file. The repo had no inline ESLint comments.
 - **Test:** `tests/unit/lint-guard.test.ts`, 7 cases, runs the real config against snippets placed at unowned and owned paths. With the old config, 6 of the 7 fail.
 
-**What the backstop doesn't cover:** unowned pages still read data through the user's own Supabase client, so a page could show more than it should only if RLS allowed it. RLS lives in `supabase/`, which is owned.
+The lint test's "unowned file" example moved from `(app)/layout.tsx`, now owned, to a clients page in #27.
+
+**What the backstop doesn't cover:**
+
+- **Data:** unowned pages still read data through the user's own Supabase client, so a page could show more than it should only if RLS allowed it. RLS lives in `supabase/`, which is owned.
+- **Deliberate misuse:** an unowned `page.tsx` is server code, and the secret key is in its environment on Vercel. Lint catches `process.env.SUPABASE_SECRET_KEY`, but not a dynamic read such as `Object.values(process.env)`. **It stops mistakes, not deliberate misuse.** Recorded as CHANGE-004, open.
 
 ### Changes written by hand
 
-The owner can't approve their own pull request. **A change the owner writes that touches an owned path still needs a one-off relaxation, plus a one-line written reason in the PR**, next to the relaxation record. That gap stays open, with the owner as its owner, until a second person can review.
+The owner can't approve their own pull request. **A change the owner writes that touches an owned path still needs a one-off relaxation, plus a one-line written reason in the PR**, next to the relaxation record. That gap stays open, with the owner as its owner, until a second person can review. Recorded as SOD-001.
 
 ## 6. After
 
-*Completed after the UX-001 (owned path) and docs (unowned path) pull requests.*
+**Every agent pull request merged without a relaxation.** The agent merged each one itself with `gh pr merge --squash --match-head-commit`, with no `--admin`. `enforce_admins` was `true` after every merge, read with the owner's `gh`: the agent's token gets a 404 on branch protection, which needs admin. Records: `evidence/lab-12/merges/`.
+
+| PR | What | Paths | Before approval | Approved | Merged by the agent |
+| --- | --- | --- | --- | --- | --- |
+| #23 | CODEOWNERS for risky paths, lint backstop | owned | **Blocked** (`REVIEW_REQUIRED`), twice | 06:38:16 | 06:39:10 → `d275f3f` |
+| #25 | UX-001: name the email field when Supabase rejects the address | owned (`src/app/auth/`, `tests/`) | **Blocked** with CI green; review requested from @geekiodev | 09:49:57 | 09:50:36 → `a4685f6` |
+| #26 | README: status, CODEOWNERS and deployment lines | unowned only | No review needed or requested | none | 09:53:16 → `0ddec65` |
+| #27 | CODEOWNERS owned by default, with an unowned allowlist | owned | **Blocked** with CI green | 10:18:49 | 10:19:52 → `f67f199` |
+| #28 | README: describe the default-owned CODEOWNERS | unowned allowlist | No review needed or requested | none | 10:22:10 → `0a4667c` |
+
+- **Author on every commit:** `geekiodev-agent <363372134+geekiodev-agent@users.noreply.github.com>`. `main`'s history now tells the agent's changes apart from the owner's.
+- **Branch protection after** (`protection-after.json`, 09:32:49): the only change from `protection-before.json` is required approvals, 1 → 0.
+- **#28's first merge attempt** came before CI had started (`gh pr checks --watch` returned early), so it was blocked on the required check, not on review. It merged once CI was green.
+- **UX-001** is fixed: the new test fails without the change, and the message says nothing about whether an account exists.
+
+## Relaxations
+
+| | One-off relaxations |
+| --- | --- |
+| Before (Lab 3 to Lab 10, 12 merges) | **12** |
+| This lab (#23, #25, #26, #27, #28) | **0**. This write-up goes the same way: the agent's PR, the owner's approval, the agent's merge |
 
 ## 7. Evidence kept
 
-`evidence/lab-12/`: `setup.md`, `vercel-hobby-check.md`, `protection-before.json`. More follows with the write-up.
+`evidence/lab-12/`:
+
+- **Setup:** `setup.md`, `vercel-hobby-check.md`.
+- **Protection:** `protection-before.json`, `protection-after.json`, `approvals-zero.txt` (the owner's change).
+- **Ownership:** `codeowners-matrix.txt` (every tracked file, old and new owner, plus hypothetical new files).
+- **Merges:** `merges/` (each blocked attempt and each merge, with times, reviews and `enforce_admins`).
+
+No token or key values are in any of them.
 
 ## 8. Done when
 
 - [x] The agent has its own GitHub account, Write only, with its own token, used for this repo only.
 - [x] Vercel Hobby builds the agent's commits.
-- [x] CODEOWNERS covers the risky paths, and lint stops unowned code from reaching the secret key.
-- [ ] Required approvals lowered to 0 by the owner, with code-owner review kept.
-- [ ] An owned-path PR by the agent is blocked until the owner approves, then merges with no relaxation.
-- [ ] An unowned-path PR by the agent merges on green CI with no approval and no relaxation.
+- [x] CODEOWNERS owns everything except a short allowlist, and lint stops unowned code from reaching the secret key by mistake.
+- [x] Required approvals lowered to 0 by the owner, with Code Owner review kept.
+- [x] An owned-path PR by the agent is blocked until the owner approves, then merges with no relaxation (#25, and #23 and #27).
+- [x] An unowned-path PR by the agent merges on green CI with no approval and no relaxation (#26, and #28 after the switch to owned by default).
 
-## Open (AGENT-001, the parts outside GitHub)
+## Open (AGENT-001, the parts outside GitHub), due Dec 31, 2026
 
-To be recorded in the write-up: on Vercel the agent still uses the owner's CLI login, and on Supabase the lab tokens.
+GitHub is done. Two parts remain, still on the owner's identity:
+
+- **Vercel:** the agent still uses the owner's Vercel CLI login, for environment variables, rollbacks and reading deployments.
+  - Since Lab 10, deploys come from Git, so most of the agent's Vercel work can move to Git or to the owner.
+  - A separate Vercel identity would need a second member on the team. On Hobby that appears to need Pro, which this project won't use, so check before relying on it.
+  - **Without a paid plan:**
+    - the owner makes dashboard changes (environment variables, promotions);
+    - the agent's CLI use is limited to read-only commands;
+    - or the owner creates a dedicated, expiring Vercel token for the agent, which still acts as the owner in Vercel's activity log.
+- **Supabase:** the lab commands use the owner's `SUPABASE_ACCESS_TOKEN` from `.env.local`, a personal token with the owner's full account access.
+  - **Separating:** check whether the free plan lets the owner invite a second member with a limited role, and give the agent its own token there. Otherwise, keep the agent to read-only queries, with the owner applying migrations and creating keys (as in Labs 10 and 11).
+- **Due Dec 31, 2026,** the same day the agent's GitHub token expires. Both decisions belong to the owner, and both are before the first real customer (Gate 2).
+
+## Open after this lab
+
+- **CHANGE-004:** an unowned page can read the secret key dynamically; lint catches mistakes only.
+- **SOD-001:** the owner's own changes to owned paths still need a relaxation and a written reason.
+- **The agent's token** has full `repo` scope (see the residual risk in section 5), and expires Dec 31, 2026.

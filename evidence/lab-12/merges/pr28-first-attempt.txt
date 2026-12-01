@@ -1,0 +1,7 @@
+# First attempt: CI had not started yet (gh pr checks --watch returned early). Blocked on the required check, not on review; no review requested.
+checked at 2026-12-01T10:20:15Z
+author=geekiodev-agent files=README.md head=9a1fa7e mergeStateStatus=BLOCKED reviews=0 reviewRequests= checks=Vercel:PENDING,Vercel Preview Comments:SUCCESS
+X Pull request geekiodev/tidewater#28 is not mergeable: the base branch policy prohibits the merge.
+OPEN mergedAt=null mergedBy=null commit=null
+merged with: gh pr merge 28 --squash --match-head-commit <head> --delete-branch (no --admin), as geekiodev-agent
+enforce_admins after=true at 2026-12-01T10:20:17Z (owner's gh)
