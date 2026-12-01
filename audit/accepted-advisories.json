@@ -15,7 +15,7 @@
       "reason": "Lab 2 test only, on a branch that is never merged: shows that an accepted advisory stops blocking",
       "owner": "@geekiodev",
       "finding": "DEPS-TEST",
-      "expires": "2026-12-15"
+      "expires": "2026-12-01"
     },
     {
       "id": "GHSA-r5fr-rjxr-66jc",
@@ -23,7 +23,7 @@
       "reason": "Lab 2 test only, on a branch that is never merged: shows that an accepted advisory stops blocking",
       "owner": "@geekiodev",
       "finding": "DEPS-TEST",
-      "expires": "2026-12-15"
+      "expires": "2026-12-01"
     }
   ]
 }
