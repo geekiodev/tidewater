@@ -1,0 +1,7 @@
+# PR #28 (README only, on the unowned allowlist of #27's CODEOWNERS): merge by the agent on green CI with no review
+
+checked at 2026-12-01T10:22:06Z
+author=geekiodev-agent files=README.md head=9a1fa7e mergeStateStatus=CLEAN reviews=0 reviewRequests= checks=Type check, lint, test, build:SUCCESS,Vercel:SUCCESS,Vercel Preview Comments:SUCCESS
+MERGED mergedAt=2026-12-01T10:22:10Z mergedBy=geekiodev-agent commit=0a4667c
+merged with: gh pr merge 28 --squash --match-head-commit <head> --delete-branch (no --admin), as geekiodev-agent
+enforce_admins after=true at 2026-12-01T10:22:13Z (owner's gh)

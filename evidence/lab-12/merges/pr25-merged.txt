@@ -1,0 +1,7 @@
+# PR #25: merge by the agent after the owner's review, no --admin
+
+head=da20437 reviewDecision= mergeStateStatus=CLEAN reviews=geekiodev:APPROVED@2026-12-01T09:49:57Z on da20437
+enforce_admins before merge: not readable with the agent token (404, needs admin); the owner's protection export at 09:32:49Z showed true and nobody changed it
+MERGED mergedAt=2026-12-01T09:50:36Z mergedBy=geekiodev-agent commit=a4685f6
+enforce_admins after=true at 2026-12-01T09:50:48Z (read with the owner's gh)
+merged with: gh pr merge 25 --squash --match-head-commit <head> --delete-branch (no --admin), as geekiodev-agent

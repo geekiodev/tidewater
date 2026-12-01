@@ -1,0 +1,7 @@
+# PR #27: merge by the agent after the owner's review, no --admin
+
+enforce_admins before=true at 2026-12-01T10:19:47Z (owner's gh)
+head=0693dd6 mergeStateStatus=CLEAN reviews=geekiodev:APPROVED@2026-12-01T10:18:49Z on 0693dd6
+MERGED mergedAt=2026-12-01T10:19:52Z mergedBy=geekiodev-agent commit=f67f199
+merged with: gh pr merge 27 --squash --match-head-commit <head> --delete-branch (no --admin), as geekiodev-agent
+enforce_admins after=true at 2026-12-01T10:19:56Z (owner's gh)

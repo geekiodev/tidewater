@@ -1,0 +1,4 @@
+# PR #27 (CODEOWNERS owned by default): CI green, blocked waiting for the Code Owner review
+
+checked at 2026-12-01T10:04:58Z
+author=geekiodev-agent head=0693dd6 mergeStateStatus=BLOCKED reviewRequests=geekiodev checks=Type check, lint, test, build:SUCCESS,Vercel:SUCCESS,Vercel Preview Comments:SUCCESS
