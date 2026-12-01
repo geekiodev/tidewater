@@ -1,53 +1,34 @@
-# Review where it matters (Lab 12).
+# Review where it matters (Lab 12), owned by default.
 #
 # Branch protection on `main` requires "Type check, lint, test, build" on
 # every pull request and "Require review from Code Owners" with 0 other
-# required approvals. So a pull request that touches any path below needs
-# @geekiodev's approval; one that touches none of them merges on green CI.
-# There is deliberately no catch-all `*` line: unlisted paths have no owner.
+# required approvals. So a pull request that touches any owned path needs
+# @geekiodev's approval; one that touches only the unowned allowlist below
+# merges on green CI.
+#
+# The last matching line wins. Everything is owned by the first line; the
+# allowlist then removes owners from a few specific patterns (a line with no
+# owner); the risky folders after it take them back for the pages inside.
+# A new file is owned unless it matches the allowlist.
 
-# Review rules and CI: changing these changes what review means
-/.github/                       @geekiodev
+*                               @geekiodev
 
-# Database: schema, RLS, grants, Auth configuration
-/supabase/                      @geekiodev
+# Unowned allowlist: docs, page files, shared UI components, global styles.
+# Layouts, route handlers, server actions and every config file stay owned.
+/README.md
+/BUILD_LOG.md
+/PROMPTS.md
+/src/components/
+/src/app/globals.css
+/src/app/**/page.tsx
 
-# Auth, sessions, CSRF, security headers, error reporting
-/src/proxy.ts                   @geekiodev
-/src/instrumentation.ts         @geekiodev
+# Risky folders: owned, including their page.tsx files.
+# Auth, sign-up, invitations and onboarding
 /src/app/auth/                  @geekiodev
 /src/app/login/                 @geekiodev
 /src/app/signup/                @geekiodev
 /src/app/invite/                @geekiodev
 /src/app/onboarding/            @geekiodev
-
-# Server actions and routes that authorize writes, billing and AI
+# API routes, team and billing settings
 /src/app/api/                   @geekiodev
 /src/app/(app)/settings/        @geekiodev
-/src/app/(app)/clients/actions.ts @geekiodev
-
-# Server libraries: auth, billing, AI, security, Supabase clients and keys,
-# env and secrets, rate limits, validation, the error scrubber
-/src/lib/                       @geekiodev
-
-# Tests: weakening a test is a way around review
-/tests/                         @geekiodev
-/vitest.config.mts              @geekiodev
-
-# Dependencies, build and deploy configuration, safety switches
-/package.json                   @geekiodev
-/package-lock.json              @geekiodev
-/next.config.ts                 @geekiodev
-/vercel.json                    @geekiodev
-/tsconfig.json                  @geekiodev
-/eslint.config.mjs              @geekiodev
-/.env.example                   @geekiodev
-/.gitignore                     @geekiodev
-
-# Instructions the agent reads
-/AGENTS.md                      @geekiodev
-
-# Governance records: gates, findings, acceptances, lab results and evidence
-/audit/                         @geekiodev
-/labs/                          @geekiodev
-/evidence/                      @geekiodev
