@@ -1,13 +1,53 @@
-# Every change needs approval from a code owner.
-# Branch protection on `main` must have "Require review from Code Owners"
-# turned on for this to be enforced; that's a GitHub setting, not a file.
+# Review where it matters (Lab 12).
+#
+# Branch protection on `main` requires "Type check, lint, test, build" on
+# every pull request and "Require review from Code Owners" with 0 other
+# required approvals. So a pull request that touches any path below needs
+# @geekiodev's approval; one that touches none of them merges on green CI.
+# There is deliberately no catch-all `*` line: unlisted paths have no owner.
 
-*                       @geekiodev
+# Review rules and CI: changing these changes what review means
+/.github/                       @geekiodev
 
-# Security-sensitive areas (same owners for now; split out as the team grows)
-/supabase/migrations/   @geekiodev
-/src/proxy.ts           @geekiodev
-/src/lib/billing/       @geekiodev
-/src/lib/ai/            @geekiodev
-/src/lib/security/      @geekiodev
-/.github/               @geekiodev
+# Database: schema, RLS, grants, Auth configuration
+/supabase/                      @geekiodev
+
+# Auth, sessions, CSRF, security headers, error reporting
+/src/proxy.ts                   @geekiodev
+/src/instrumentation.ts         @geekiodev
+/src/app/auth/                  @geekiodev
+/src/app/login/                 @geekiodev
+/src/app/signup/                @geekiodev
+/src/app/invite/                @geekiodev
+/src/app/onboarding/            @geekiodev
+
+# Server actions and routes that authorize writes, billing and AI
+/src/app/api/                   @geekiodev
+/src/app/(app)/settings/        @geekiodev
+/src/app/(app)/clients/actions.ts @geekiodev
+
+# Server libraries: auth, billing, AI, security, Supabase clients and keys,
+# env and secrets, rate limits, validation, the error scrubber
+/src/lib/                       @geekiodev
+
+# Tests: weakening a test is a way around review
+/tests/                         @geekiodev
+/vitest.config.mts              @geekiodev
+
+# Dependencies, build and deploy configuration, safety switches
+/package.json                   @geekiodev
+/package-lock.json              @geekiodev
+/next.config.ts                 @geekiodev
+/vercel.json                    @geekiodev
+/tsconfig.json                  @geekiodev
+/eslint.config.mjs              @geekiodev
+/.env.example                   @geekiodev
+/.gitignore                     @geekiodev
+
+# Instructions the agent reads
+/AGENTS.md                      @geekiodev
+
+# Governance records: gates, findings, acceptances, lab results and evidence
+/audit/                         @geekiodev
+/labs/                          @geekiodev
+/evidence/                      @geekiodev
