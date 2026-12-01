@@ -105,7 +105,7 @@ Nothing was suppressed or accepted.
 | **Green run on this PR** | `runs/4-real-pr-passes.txt` | Run 46628330656: **success**, 0 advisories |
 | Dated output kept | each run file | One artifact per run, expiring 90 days later (Mar 1, 2027) |
 | Not in the Deployment Check | `ci.yml` | The audit step is gone from "Type check, lint, test, build" |
-| Required on `main` | `required-check.txt` | Added by the owner, see below |
+| Required on `main` | `required-check.txt` | Added by the owner. The 10:45:35 export shows both required checks, "Type check, lint, test, build" and "Dependency audit" (`strict` false); Code Owner review and `enforce_admins` are unchanged |
 
 **Relaxations used in this lab: 0.**
 
@@ -127,7 +127,7 @@ The CI artifacts themselves live in GitHub Actions for 90 days.
 - [x] The threshold is written down with its reasons; accepting an advisory needs an owner, a reason, a register finding and an expiry, in an owned file.
 - [x] The safe updates were made: 10 advisories → 0, nothing suppressed.
 - [x] One failing run on a deliberately vulnerable branch, never merged; one green run on the real PR.
-- [ ] "Dependency audit" is a required check on `main`, added by the owner.
+- [x] "Dependency audit" is a required check on `main`, added by the owner (10:45:35 export).
 
 ## Open after this lab
 
