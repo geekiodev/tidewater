@@ -38,7 +38,7 @@ describe("lint guard for unowned paths", () => {
 
   it("fails an unowned file that builds its own client with supabase-js", async () => {
     const code = 'import { createClient } from "@supabase/supabase-js";\nexport const c = createClient;\n';
-    expect(await ruleIds("src/app/(app)/layout.tsx", code)).toContain("no-restricted-imports");
+    expect(await ruleIds("src/app/(app)/clients/[id]/page.tsx", code)).toContain("no-restricted-imports");
   });
 
   it("fails reading the secret key from process.env", async () => {
