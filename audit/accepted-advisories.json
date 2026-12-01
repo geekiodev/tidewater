@@ -1,0 +1,12 @@
+{
+  "about": "Advisories the dependency audit gate (scripts/audit-gate.mjs) ignores until their expiry date. Each entry needs the GHSA id, the package, a reason, an owner, the register finding and an expiry (YYYY-MM-DD, UTC): on that date the advisory fails the gate again. This file is owned (CODEOWNERS), so adding an entry needs the owner's approval, and every entry has a row in audit/risk-register.md.",
+  "example": {
+    "id": "GHSA-xxxx-xxxx-xxxx",
+    "package": "name-of-package",
+    "reason": "Why it can't be fixed yet and why the risk is acceptable until the expiry",
+    "owner": "@geekiodev",
+    "finding": "DEPS-00N",
+    "expires": "2027-01-31"
+  },
+  "accepted": []
+}

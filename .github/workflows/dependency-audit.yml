@@ -1,0 +1,78 @@
+name: Dependency audit
+
+# Lab 2 (G3.6). Its own workflow, on purpose: the Vercel Deployment Check
+# waits only on "Type check, lint, test, build", so a newly published
+# advisory never holds a production deploy (a fix or a rollback-forward
+# still ships). Branch protection requires this check, so it blocks merges.
+
+on:
+  pull_request:
+  schedule:
+    # Every Monday 07:17 UTC, against main.
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dependency-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write # only used on a failed weekly run, to open an issue for the owner
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # npm audit reads package-lock.json; nothing is installed or run.
+      - name: Audit (full report, all dependencies, for the record)
+        id: run
+        run: |
+          mkdir -p audit-output
+          echo "today=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          {
+            echo "# npm audit, $(date -u +%Y-%m-%dT%H:%M:%SZ), ${GITHUB_REPOSITORY}@${GITHUB_SHA} (${GITHUB_EVENT_NAME}, ref ${GITHUB_REF})"
+            echo "# node $(node -v), npm $(npm -v)"
+          } > audit-output/header.txt
+          npm audit --json > audit-output/all-dependencies.json || true
+          npm audit > audit-output/all-dependencies.txt || true
+          npm audit --omit=dev --json > audit-output/production.json || true
+
+      - name: Gate (high and critical, production dependencies, minus accepted advisories)
+        run: node scripts/audit-gate.mjs --report audit-output/production.json --out audit-output/gate.txt
+
+      - name: Keep the dated output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit-${{ steps.run.outputs.today }}-run-${{ github.run_id }}
+          path: audit-output/
+          retention-days: 90
+
+      - name: Tell the owner when the weekly run fails
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Dependency audit failed on main"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          body=$(printf 'The weekly dependency audit failed: %s\n\n```\n%s\n```\n' "$RUN_URL" "$(cat audit-output/gate.txt 2>/dev/null || echo 'no gate output')")
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --assignee geekiodev --body "$body"
+          fi

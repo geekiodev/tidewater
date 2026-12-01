@@ -1,0 +1,21 @@
+# npm audit, local (macOS 27.0.1, node v22.18.0, npm 10.9.3), branch lab-02-dependency-checks after next/eslint-config-next 16.4.6 and npm audit fix, run 2026-12-01T10:36:29Z
+
+## npm audit (all dependencies)
+found 0 vulnerabilities
+exit=0
+
+## gate: node scripts/audit-gate.mjs
+# Dependency audit gate, 2026-12-01 (UTC)
+Source: npm audit --omit=dev --json
+Blocks on: high and critical advisories in production dependencies (npm audit --omit=dev)
+Packages with advisories, by severity: {"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0}
+
+Blocking (0):
+- none
+Accepted, still in force (0):
+- none
+Below the threshold, not blocking (0):
+- none
+
+RESULT: PASS
+exit=0
