@@ -8,5 +8,22 @@
     "finding": "DEPS-00N",
     "expires": "2027-01-31"
   },
-  "accepted": []
+  "accepted": [
+    {
+      "id": "GHSA-35jh-r3h4-6jhm",
+      "package": "lodash",
+      "reason": "Lab 2 test only, on a branch that is never merged: shows that an accepted advisory stops blocking",
+      "owner": "@geekiodev",
+      "finding": "DEPS-TEST",
+      "expires": "2026-12-15"
+    },
+    {
+      "id": "GHSA-r5fr-rjxr-66jc",
+      "package": "lodash",
+      "reason": "Lab 2 test only, on a branch that is never merged: shows that an accepted advisory stops blocking",
+      "owner": "@geekiodev",
+      "finding": "DEPS-TEST",
+      "expires": "2026-12-15"
+    }
+  ]
 }
