@@ -1,0 +1,7 @@
+# Required status checks on main, exported 2026-12-01T10:45:35Z (owner's gh)
+# The owner added "Dependency audit" (reported done in chat before this export).
+
+{"checks":[{"app_id":15368,"context":"Type check, lint, test, build"},{"app_id":15368,"context":"Dependency audit"}],"strict":false}
+
+enforce_admins=true
+required_approving_review_count=0 require_code_owner_reviews=true dismiss_stale_reviews=true

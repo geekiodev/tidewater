@@ -63,5 +63,6 @@ jobs:
       - name: Production build
         run: npm run build
 
-      - name: Audit production dependencies
-        run: npm audit --omit=dev --audit-level=high
+      # Dependency checks run in their own workflow (dependency-audit.yml), not
+      # here: the Vercel Deployment Check waits on this job, and a newly
+      # published advisory shouldn't hold a production deploy (Lab 2).

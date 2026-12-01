@@ -1,0 +1,20 @@
+# Dependency audit gate, 2026-12-01 (UTC)
+Source: npm audit --omit=dev --json
+Blocks on: high and critical advisories in production dependencies (npm audit --omit=dev)
+Packages with advisories, by severity: {"info":0,"low":0,"moderate":2,"high":0,"critical":0,"total":2}
+
+Blocking (0):
+- none
+Accepted, still in force (0):
+- none
+Below the threshold, not blocking (8):
+- GHSA-7qx7-33qx-rqx2 [moderate] next >=16.0.0 <=16.4.4: Next.js: SVG rejection bypass in the image optimization (https://github.com/advisories/GHSA-7qx7-33qx-rqx2)
+- GHSA-f3mh-rxg3-f5g2 [moderate] next >=16.0.0 <=16.4.4: Next.js: HttpOnly cookie exposure through internal response header on Next.js Edge runtime routes (https://github.com/advisories/GHSA-f3mh-rxg3-f5g2)
+- GHSA-mfr8-8qww-v76h [moderate] next >=16.3.0 <=16.4.4: Next.js: Information disclosure across root params when a 'use cache' function is called through unstable_cache() (https://github.com/advisories/GHSA-mfr8-8qww-v76h)
+- GHSA-pc58-hwjq-p385 [moderate] next >=16.0.0 <=16.4.4: Next.js: Cross-client response injection and disclosure in self-hosted Next.js applications forwarding fetched responses (https://github.com/advisories/GHSA-pc58-hwjq-p385)
+- GHSA-qxr8-q827-836c [moderate] glob >=13.0.5 <=14.0.5: Glob : `ignore` patterns lack the braceExpandMax limit applied to `pattern` (https://github.com/advisories/GHSA-qxr8-q827-836c)
+- GHSA-rhh4-g77r-r9qj [moderate] next >=16.0.0 <=16.4.4: Next.js: Cross-user cache disclosure and poisoning in Next.js use cache with binary arguments (https://github.com/advisories/GHSA-rhh4-g77r-r9qj)
+- GHSA-vc7v-qv4w-wrv8 [moderate] next >=16.2.0 <=16.4.4: Next.js: Cache leak across root param values in nested 'use cache' functions via delayed inner stream metadata (https://github.com/advisories/GHSA-vc7v-qv4w-wrv8)
+- GHSA-vvgp-ww4w-46vf [moderate] next >=16.4.0 <=16.4.4: Next.js: Cache poisoning of shared fallback shells in Cache Components via request-supplied placeholder route params (https://github.com/advisories/GHSA-vvgp-ww4w-46vf)
+
+RESULT: PASS

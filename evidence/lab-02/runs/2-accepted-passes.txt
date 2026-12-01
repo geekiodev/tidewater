@@ -1,0 +1,22 @@
+run 46628474981 on 7d956a2 (pull_request): success, 2026-12-01T10:37:43Z to 2026-12-01T10:37:54Z
+https://github.com/geekiodev/tidewater/actions/runs/46628474981
+
+## Gate step log
+# Dependency audit gate, 2026-12-01 (UTC)
+Source: audit-output/production.json
+Blocks on: high and critical advisories in production dependencies (npm audit --omit=dev)
+Packages with advisories, by severity: {"info":0,"low":0,"moderate":0,"high":1,"critical":0,"total":1}
+Blocking (0):
+- none
+Accepted, still in force (2):
+- GHSA-35jh-r3h4-6jhm [high] lodash <4.17.21: Command Injection in lodash (https://github.com/advisories/GHSA-35jh-r3h4-6jhm)
+  accepted by @geekiodev until 2026-12-15 (DEPS-TEST): Lab 2 test only, on a branch that is never merged: shows that an accepted advisory stops blocking
+- GHSA-r5fr-rjxr-66jc [high] lodash >=4.0.0 <=4.17.23: lodash vulnerable to Code Injection via `_.template` imports key names (https://github.com/advisories/GHSA-r5fr-rjxr-66jc)
+  accepted by @geekiodev until 2026-12-15 (DEPS-TEST): Lab 2 test only, on a branch that is never merged: shows that an accepted advisory stops blocking
+Below the threshold, not blocking (2):
+- GHSA-29mw-wpgm-hmr9 [moderate] lodash >=4.0.0 <4.17.21: Regular Expression Denial of Service (ReDoS) in lodash (https://github.com/advisories/GHSA-29mw-wpgm-hmr9)
+- GHSA-xxjr-mmjv-4gpg [moderate] lodash >=4.0.0 <=4.17.22: Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions (https://github.com/advisories/GHSA-xxjr-mmjv-4gpg)
+RESULT: PASS
+
+## Artifacts
+dependency-audit-2026-12-01-run-46628474981 3443 bytes, expires 2027-03-01T10:37:43Z
