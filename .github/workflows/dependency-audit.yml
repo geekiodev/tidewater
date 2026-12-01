@@ -29,7 +29,7 @@ jobs:
       issues: write # only used on a failed weekly run, to open an issue for the owner
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
