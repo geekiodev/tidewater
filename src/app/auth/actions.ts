@@ -64,6 +64,12 @@ export async function signupAction(_prev: FormState, formData: FormData): Promis
     if (error.code === "weak_password") {
       return { fieldErrors: { password: "Use a mix of upper- and lower-case letters and digits." } };
     }
+    // Supabase refuses some addresses outright (an invalid or blocked domain).
+    // Retrying can't help, so say which field is wrong (UX-001). This says
+    // nothing about whether an account exists.
+    if (error.code === "email_address_invalid") {
+      return { fieldErrors: { email: "This email address can't be used. Try a different one." } };
+    }
     reportError(error, { where: "signup" });
     return { error: "We couldn't create your account. Please try again." };
   }

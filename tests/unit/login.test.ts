@@ -116,6 +116,27 @@ describe("signupAction", () => {
     expect(args.options.data).toEqual({ workspace_name: "Agency" });
   });
 
+  it("points at the email field when Supabase rejects the address (UX-001)", async () => {
+    signUp.mockResolvedValue({ error: { code: "email_address_invalid", message: "Email address is invalid" } });
+    const res = await signupAction(
+      {},
+      form({ mode: "workspace", email: "a@example.com", password: "LongEnoughPass1", workspaceName: "Agency" }),
+    );
+    expect(res.fieldErrors?.email).toMatch(/can't be used/);
+    expect(res.error).toBeUndefined();
+    expect(res.ok).toBeUndefined();
+  });
+
+  it("keeps the generic message for other sign-up errors", async () => {
+    signUp.mockResolvedValue({ error: { code: "unexpected_failure", message: "boom" } });
+    const res = await signupAction(
+      {},
+      form({ mode: "workspace", email: "a@example.test", password: "LongEnoughPass1", workspaceName: "Agency" }),
+    );
+    expect(res.error).toMatch(/Please try again/);
+    expect(res.fieldErrors).toBeUndefined();
+  });
+
   it("rejects short passwords", async () => {
     const res = await signupAction(
       {},
