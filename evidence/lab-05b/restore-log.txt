@@ -1,0 +1,17 @@
+2026-12-17T12:09:23Z  Staging server: 17.12
+2026-12-17T12:09:24Z  Restore server: 17.12
+2026-12-17T12:09:27Z  Staging read (before the clock): 51 tables listed
+2026-12-17T12:09:27Z  CLOCK START: restore begins (one transaction: all or nothing)
+2026-12-17T12:09:39Z  Restore finished: 12.4 s
+2026-12-17T12:09:41Z  Table count (public + private): staging 9, restored 9
+2026-12-17T12:09:41Z  Row counts: 44 of 44 dumped tables match
+2026-12-17T12:09:41Z  Not in the dump (platform tables): 1 differ, 6 the same (counts-compared.tsv)
+2026-12-17T12:09:41Z  checksums: all 9 identical
+2026-12-17T12:09:41Z  structure: all 71 identical
+2026-12-17T12:09:41Z    rls: staging 9, restored 9
+2026-12-17T12:09:41Z    policy: staging 20, restored 20
+2026-12-17T12:09:41Z    trigger: staging 4, restored 4
+2026-12-17T12:09:41Z    function: staging 13, restored 13
+2026-12-17T12:09:41Z    grant: staging 25, restored 25
+2026-12-17T12:09:41Z  CLOCK STOP: every check matches, 14.1 s from the start of the restore
+2026-12-17T12:09:41Z  Dump age when the restore began: 2.08 h (RPO 24 h); restore time against the 4 h RTO: 14.1 s
