@@ -11,6 +11,7 @@
 #
 # Usage: hosted-restore.sh <dump-dir> <evidence-dir> <restore-ref> <restore-pooler-host>
 set -euo pipefail
+umask 077  # the working copies of the dump hold password hashes
 
 D=$(cd "${1:?dump dir}" && pwd); OUT=${2:?evidence dir}
 DST_REF=${3:?restore project ref}; DST_HOST=${4:?restore session pooler host}
