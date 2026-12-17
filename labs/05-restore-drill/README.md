@@ -97,6 +97,7 @@ Everything above is in `evidence/lab-05/`: counts, checksums (md5 values only), 
 
 ## Open after this lab
 
+- **Update, Dec 17:** the hosted restore was done with `hosted-restore.sh`; see [`evidence/lab-05b/`](../../evidence/lab-05b/). Scheduled backups and pointing the app at a restored project are still open.
 - **Re-drill against the hosted database before first deploy.** The local drill proves the procedure and the tooling, not the hosted backups. Before first deploy: confirm the hosted project's backup frequency meets the 24-hour RPO, restore a hosted backup into a new, separate project (not a database on the same server), run `counts.sql`, `checksums.sql` and `structure.sql` against both, and time it end to end against the 4-hour RTO, including pointing a build of the app at the restored project.
 - **A same-server restore isn't a disaster restore.** Here the dump and the scratch database sat on the same machine as the source. A real backup has to live somewhere else, and a real restore goes to a fresh server, where the Supabase roles and extensions have to exist first. The hosted re-drill covers both.
 - **Not in the drill:** the `_supabase` database (Supabase's own analytics and logs) and `tidewater_test` (test-suite data, rebuilt on every test run). Neither holds workspace data.
